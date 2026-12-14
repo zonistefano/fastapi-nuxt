@@ -12,6 +12,6 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       # No checkout or execution of pull-request code with a privileged token.
-      - uses: actions/labeler@v5
+      - uses: actions/labeler@v7
         with:
           pr-number: ${{ github.event.workflow_run.pull_requests[0].number }}

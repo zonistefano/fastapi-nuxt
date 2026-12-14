@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version-file: .python-version
       - uses: actions/setup-node@v7
@@ -47,7 +47,7 @@ jobs:
           fi
           echo "IMAGE_PREFIX=ghcr.io/${RELEASE_REPOSITORY,,}" >> "$GITHUB_ENV"
           echo "TAG=$RELEASE_TAG" >> "$GITHUB_ENV"
-      - uses: docker/login-action@v3
+      - uses: docker/login-action@v4
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
