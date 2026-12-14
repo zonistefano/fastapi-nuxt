@@ -67,6 +67,11 @@ make pre_commit_check     # esegue gli hook su tutti i file
 finali, ed esegue Ruff check e format usando **lo stesso Ruff bloccato** di
 `make check` e della CI.
 
+Il gruppo dev del backend usa pytest 8 e pre-commit 4. Le versioni risolte sono
+registrate in `backend/uv.lock`: anche gli aggiornamenti di questi strumenti
+vanno applicati a `backend/pyproject.toml` con uv, non al vecchio manifest nella
+radice del progetto.
+
 ## CI — `.github/workflows/ci.yml`
 
 Eseguita su push su `main`, su ogni pull request e manualmente. Esecuzioni
