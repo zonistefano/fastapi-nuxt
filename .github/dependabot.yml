@@ -17,8 +17,7 @@ updates:
       prefix: build
     ignore:
       # These versions are constrained by fastapi-myauth 1.7.0.
-      - dependency-name: fastapi
-      - dependency-name: fastapi-myauth
+      - dependency-name: 'fastapi*'
       - dependency-name: sqlmodel
       - dependency-name: emails
     groups:
