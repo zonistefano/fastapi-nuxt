@@ -2,7 +2,7 @@
 
 Le rotte FastAPI e i modelli Pydantic/SQLModel sono la **fonte di verità** del
 contratto API. Il generatore fissato [`@hey-api/openapi-ts`](https://heyapi.dev/)
-0.87.5 produce dallo schema OpenAPI un SDK basato su Fetch e i tipi TypeScript di
+0.99.0 produce dallo schema OpenAPI un SDK basato su Fetch e i tipi TypeScript di
 ogni operazione.
 
 ```mermaid
@@ -72,6 +72,10 @@ Dichiara sempre i modelli di request e response (tipo di ritorno o
 ## Uso in Nuxt
 
 Il plugin `app/plugins/api.ts` fornisce due client per ogni istanza dell'app:
+
+Il tipo dei client iniettati è dichiarato esplicitamente con `Client`, esportato
+dal generatore. Questo evita un'inferenza circolare tra plugin, configurazione
+runtime e store durante il typecheck di Nuxt.
 
 | Client | Quando usarlo |
 | --- | --- |
