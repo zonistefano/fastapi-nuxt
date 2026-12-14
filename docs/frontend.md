@@ -39,6 +39,11 @@ un build locale equivalente: `NODE_OPTIONS=--max-old-space-size=4096 bun run bui
 | `nuxt-llms` | Genera `/llms.txt` dai contenuti |
 | `nuxt-umami` | Analytics, disattivate finché `NUXT_UMAMI_ID` e `NUXT_UMAMI_HOST` non sono impostate |
 
+Con Nuxt 4.7, OG Image usa la serie 6 aggiornata (`^6.9.1`): include la
+correzione degli hash delle island necessaria per prerenderizzare le immagini
+social senza errori HTTP 400. Mantieni allineati manifest e lockfile quando
+aggiorni questi moduli e verifica anche il build di produzione.
+
 ## Struttura di `app/`
 
 ```text

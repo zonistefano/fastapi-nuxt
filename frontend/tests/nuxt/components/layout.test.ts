@@ -21,8 +21,7 @@ type MenuItem = { label: string; to?: string; onSelect?: () => unknown }
 const menuItems = (wrapper: Awaited<ReturnType<typeof mountSuspended>>) =>
   (
     wrapper.findComponent({ name: "UDropdownMenu" }).props("items") as
-      | MenuItem[]
-      | MenuItem[][]
+      MenuItem[] | MenuItem[][]
   ).flat()
 const hrefs = (wrapper: { findAll: (s: string) => DOMWrapper<Element>[] }) =>
   wrapper.findAll("a").map((a) => a.attributes("href"))

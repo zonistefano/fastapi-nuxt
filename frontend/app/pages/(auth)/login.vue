@@ -103,8 +103,7 @@ onMounted(async () => {
         v-if="methods?.registration !== false"
         to="/signup"
         class="text-primary font-medium"
-        >{{ t("auth.signup.title") }}</NuxtLinkLocale
-      >.
+        >{{ t("auth.signup.title") }}</NuxtLinkLocale>.
     </template>
     <template #password-hint>
       <NuxtLinkLocale
@@ -125,8 +124,7 @@ onMounted(async () => {
       {{ t("auth.terms") }}
       <NuxtLinkLocale to="/" class="text-primary font-medium">{{
         t("auth.termsLink")
-      }}</NuxtLinkLocale
-      >.
+      }}</NuxtLinkLocale>.
     </template>
   </UAuthForm>
 </template>
