@@ -3,9 +3,11 @@ import type { Client } from "~/api/generated/client"
 import { createAuthenticatedFetch } from "~/api/transport"
 import { translate as t } from "~/utilities/i18n"
 
-export default defineNuxtPlugin<{ api: Client; publicApi: Client }>((nuxtApp) => {
+type ApiClients = { api: Client; publicApi: Client }
+
+export default defineNuxtPlugin((nuxtApp): { provide: ApiClients } => {
   const config = useRuntimeConfig()
-  const baseUrl =
+  const baseUrl: string =
     nuxtApp.ssrContext && config.apiInternalUrl
       ? config.apiInternalUrl
       : config.public.apiUrl
