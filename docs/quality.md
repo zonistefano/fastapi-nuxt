@@ -72,6 +72,14 @@ finali, ed esegue Ruff check e format usando **lo stesso Ruff bloccato** di
 Eseguita su push su `main`, su ogni pull request e manualmente. Esecuzioni
 concorrenti sullo stesso ref vengono annullate.
 
+CI e pubblicazione usano runner `ubuntu-24.04`, compatibili con Python 3.13.2:
+il passaggio automatico di `ubuntu-latest` a una nuova distribuzione può rendere
+indisponibili le versioni Python fissate. La versione uv viene letta da
+`.uv-version` e passata all'input `version` di `setup-uv`; `version-file` cerca
+invece una configurazione TOML e non accetta questo file di testo.
+L'upload della coverage parte solo se il passo dei test backend è stato eseguito,
+anche quando i test falliscono.
+
 | Job | Passi |
 | --- | --- |
 | `tooling` | `make tooling_check init`, validazione di tutti i file Compose con tutti i profili |
@@ -108,8 +116,13 @@ Dopo un aggiornamento esegui `make check test build` e committa i lockfile.
 Aggiungi una dipendenza con `uv add --project backend <pacchetto>` o
 `bun add --cwd frontend <pacchetto>`.
 
-Dependabot (`.github/dependabot.yml`) apre PR settimanali raggruppate per GitHub
-Actions, dipendenze uv, dipendenze Bun e immagini Docker di backend e frontend.
+Dependabot (`.github/dependabot.yml`) controlla settimanalmente GitHub Actions,
+dipendenze uv, dipendenze Bun e immagini Docker di backend e frontend.
+Gli aggiornamenti Actions e Python sono raggruppati; per il frontend il gruppo
+include solo minor e patch, mentre le major restano separate per consentire
+la verifica delle migrazioni. FastAPI, SQLModel, `emails` e `fastapi-myauth`
+sono esclusi dagli aggiornamenti automatici perché devono restare compatibili
+con i vincoli di `fastapi-myauth==1.7.0`: si aggiornano insieme, esplicitamente.
 
 Se cambi la versione di Python, Node, uv o Bun, aggiorna insieme il file
 `.*-version`, gli `ARG` dei Dockerfile e `.devcontainer/devcontainer.json`.

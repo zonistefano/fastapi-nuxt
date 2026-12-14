@@ -6,12 +6,21 @@ updates:
       interval: weekly
     commit-message:
       prefix: ci
+    groups:
+      github-actions:
+        patterns: ['*']
   - package-ecosystem: uv
     directory: /backend
     schedule:
       interval: weekly
     commit-message:
       prefix: build
+    ignore:
+      # These versions are constrained by fastapi-myauth 1.7.0.
+      - dependency-name: fastapi
+      - dependency-name: fastapi-myauth
+      - dependency-name: sqlmodel
+      - dependency-name: emails
     groups:
       python-dependencies:
         patterns: ['*']
@@ -24,6 +33,7 @@ updates:
     groups:
       frontend-dependencies:
         patterns: ['*']
+        update-types: [minor, patch]
   - package-ecosystem: docker
     directory: /backend
     schedule:
