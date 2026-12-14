@@ -2,7 +2,9 @@
 
 import {
   type Client,
+  type ClientMeta,
   type Options as Options2,
+  type RequestResult,
   type TDataShape,
   urlSearchParamsBodySerializer,
 } from "./client"
@@ -123,7 +125,8 @@ import type {
 export type Options<
   TData extends TDataShape = TDataShape,
   ThrowOnError extends boolean = boolean,
-> = Options2<TData, ThrowOnError> & {
+  TResponse = unknown,
+> = Options2<TData, ThrowOnError, TResponse> & {
   /**
    * You can provide a client instance returned by `createClient()` instead of
    * individual options. This might be also useful if you want to implement a
@@ -134,7 +137,7 @@ export type Options<
    * You can pass arbitrary values through the `meta` object. This can be
    * used to access values that aren't defined as part of the SDK function.
    */
-  meta?: Record<string, unknown>
+  meta?: keyof ClientMeta extends never ? Record<string, unknown> : ClientMeta
 }
 
 /**
@@ -144,8 +147,8 @@ export type Options<
  */
 export const healthHealthCheck = <ThrowOnError extends boolean = true>(
   options?: Options<HealthHealthCheckData, ThrowOnError>,
-) => {
-  return (options?.client ?? client).get<
+): RequestResult<HealthHealthCheckResponses, unknown, ThrowOnError, "data"> =>
+  (options?.client ?? client).get<
     HealthHealthCheckResponses,
     unknown,
     ThrowOnError,
@@ -155,7 +158,6 @@ export const healthHealthCheck = <ThrowOnError extends boolean = true>(
     url: "/health-check/",
     ...options,
   })
-}
 
 /**
  * Validate Magic Link
@@ -165,20 +167,20 @@ export const healthHealthCheck = <ThrowOnError extends boolean = true>(
  */
 export const loginValidateMagicLink = <ThrowOnError extends boolean = true>(
   options: Options<LoginValidateMagicLinkData, ThrowOnError>,
-) => {
-  return (options.client ?? client).post<
+): RequestResult<
+  LoginValidateMagicLinkResponses,
+  LoginValidateMagicLinkErrors,
+  ThrowOnError,
+  "data"
+> =>
+  (options.client ?? client).post<
     LoginValidateMagicLinkResponses,
     LoginValidateMagicLinkErrors,
     ThrowOnError,
     "data"
   >({
     responseStyle: "data",
-    security: [
-      {
-        scheme: "bearer",
-        type: "http",
-      },
-    ],
+    security: [{ scheme: "bearer", type: "http" }],
     url: "/login/claim",
     ...options,
     headers: {
@@ -186,7 +188,6 @@ export const loginValidateMagicLink = <ThrowOnError extends boolean = true>(
       ...options.headers,
     },
   })
-}
 
 /**
  * Confirm Email
@@ -195,8 +196,13 @@ export const loginValidateMagicLink = <ThrowOnError extends boolean = true>(
  */
 export const loginConfirmEmail = <ThrowOnError extends boolean = true>(
   options: Options<LoginConfirmEmailData, ThrowOnError>,
-) => {
-  return (options.client ?? client).get<
+): RequestResult<
+  LoginConfirmEmailResponses,
+  LoginConfirmEmailErrors,
+  ThrowOnError,
+  "data"
+> =>
+  (options.client ?? client).get<
     LoginConfirmEmailResponses,
     LoginConfirmEmailErrors,
     ThrowOnError,
@@ -206,31 +212,24 @@ export const loginConfirmEmail = <ThrowOnError extends boolean = true>(
     url: "/login/confirm-email",
     ...options,
   })
-}
 
 /**
  * Logout All
  */
 export const loginLogoutAll = <ThrowOnError extends boolean = true>(
   options?: Options<LoginLogoutAllData, ThrowOnError>,
-) => {
-  return (options?.client ?? client).post<
+): RequestResult<LoginLogoutAllResponses, unknown, ThrowOnError, "data"> =>
+  (options?.client ?? client).post<
     LoginLogoutAllResponses,
     unknown,
     ThrowOnError,
     "data"
   >({
     responseStyle: "data",
-    security: [
-      {
-        scheme: "bearer",
-        type: "http",
-      },
-    ],
+    security: [{ scheme: "bearer", type: "http" }],
     url: "/login/logout-all",
     ...options,
   })
-}
 
 /**
  * Login With Magic Link
@@ -241,8 +240,13 @@ export const loginLogoutAll = <ThrowOnError extends boolean = true>(
  */
 export const loginLoginWithMagicLink = <ThrowOnError extends boolean = true>(
   options: Options<LoginLoginWithMagicLinkData, ThrowOnError>,
-) => {
-  return (options.client ?? client).post<
+): RequestResult<
+  LoginLoginWithMagicLinkResponses,
+  LoginLoginWithMagicLinkErrors,
+  ThrowOnError,
+  "data"
+> =>
+  (options.client ?? client).post<
     LoginLoginWithMagicLinkResponses,
     LoginLoginWithMagicLinkErrors,
     ThrowOnError,
@@ -252,15 +256,14 @@ export const loginLoginWithMagicLink = <ThrowOnError extends boolean = true>(
     url: "/login/magic/{email}",
     ...options,
   })
-}
 
 /**
  * Login Methods
  */
 export const loginLoginMethods = <ThrowOnError extends boolean = true>(
   options?: Options<LoginLoginMethodsData, ThrowOnError>,
-) => {
-  return (options?.client ?? client).get<
+): RequestResult<LoginLoginMethodsResponses, unknown, ThrowOnError, "data"> =>
+  (options?.client ?? client).get<
     LoginLoginMethodsResponses,
     unknown,
     ThrowOnError,
@@ -270,7 +273,6 @@ export const loginLoginMethods = <ThrowOnError extends boolean = true>(
     url: "/login/methods",
     ...options,
   })
-}
 
 /**
  * Request New Totp
@@ -279,24 +281,18 @@ export const loginLoginMethods = <ThrowOnError extends boolean = true>(
  */
 export const loginRequestNewTotp = <ThrowOnError extends boolean = true>(
   options?: Options<LoginRequestNewTotpData, ThrowOnError>,
-) => {
-  return (options?.client ?? client).post<
+): RequestResult<LoginRequestNewTotpResponses, unknown, ThrowOnError, "data"> =>
+  (options?.client ?? client).post<
     LoginRequestNewTotpResponses,
     unknown,
     ThrowOnError,
     "data"
   >({
     responseStyle: "data",
-    security: [
-      {
-        scheme: "bearer",
-        type: "http",
-      },
-    ],
+    security: [{ scheme: "bearer", type: "http" }],
     url: "/login/new-totp",
     ...options,
   })
-}
 
 /**
  * Login With Oauth2
@@ -305,8 +301,13 @@ export const loginRequestNewTotp = <ThrowOnError extends boolean = true>(
  */
 export const loginLoginWithOauth2 = <ThrowOnError extends boolean = true>(
   options: Options<LoginLoginWithOauth2Data, ThrowOnError>,
-) => {
-  return (options.client ?? client).post<
+): RequestResult<
+  LoginLoginWithOauth2Responses,
+  LoginLoginWithOauth2Errors,
+  ThrowOnError,
+  "data"
+> =>
+  (options.client ?? client).post<
     LoginLoginWithOauth2Responses,
     LoginLoginWithOauth2Errors,
     ThrowOnError,
@@ -321,39 +322,37 @@ export const loginLoginWithOauth2 = <ThrowOnError extends boolean = true>(
       ...options.headers,
     },
   })
-}
 
 /**
  * List Passkeys
  */
 export const loginListPasskeys = <ThrowOnError extends boolean = true>(
   options?: Options<LoginListPasskeysData, ThrowOnError>,
-) => {
-  return (options?.client ?? client).get<
+): RequestResult<LoginListPasskeysResponses, unknown, ThrowOnError, "data"> =>
+  (options?.client ?? client).get<
     LoginListPasskeysResponses,
     unknown,
     ThrowOnError,
     "data"
   >({
     responseStyle: "data",
-    security: [
-      {
-        scheme: "bearer",
-        type: "http",
-      },
-    ],
+    security: [{ scheme: "bearer", type: "http" }],
     url: "/login/passkeys/",
     ...options,
   })
-}
 
 /**
  * Authentication Options
  */
 export const loginAuthenticationOptions = <ThrowOnError extends boolean = true>(
   options?: Options<LoginAuthenticationOptionsData, ThrowOnError>,
-) => {
-  return (options?.client ?? client).post<
+): RequestResult<
+  LoginAuthenticationOptionsResponses,
+  unknown,
+  ThrowOnError,
+  "data"
+> =>
+  (options?.client ?? client).post<
     LoginAuthenticationOptionsResponses,
     unknown,
     ThrowOnError,
@@ -363,15 +362,19 @@ export const loginAuthenticationOptions = <ThrowOnError extends boolean = true>(
     url: "/login/passkeys/authenticate/options",
     ...options,
   })
-}
 
 /**
  * Authentication Verify
  */
 export const loginAuthenticationVerify = <ThrowOnError extends boolean = true>(
   options: Options<LoginAuthenticationVerifyData, ThrowOnError>,
-) => {
-  return (options.client ?? client).post<
+): RequestResult<
+  LoginAuthenticationVerifyResponses,
+  LoginAuthenticationVerifyErrors,
+  ThrowOnError,
+  "data"
+> =>
+  (options.client ?? client).post<
     LoginAuthenticationVerifyResponses,
     LoginAuthenticationVerifyErrors,
     ThrowOnError,
@@ -385,51 +388,49 @@ export const loginAuthenticationVerify = <ThrowOnError extends boolean = true>(
       ...options.headers,
     },
   })
-}
 
 /**
  * Registration Options
  */
 export const loginRegistrationOptions = <ThrowOnError extends boolean = true>(
   options?: Options<LoginRegistrationOptionsData, ThrowOnError>,
-) => {
-  return (options?.client ?? client).post<
+): RequestResult<
+  LoginRegistrationOptionsResponses,
+  unknown,
+  ThrowOnError,
+  "data"
+> =>
+  (options?.client ?? client).post<
     LoginRegistrationOptionsResponses,
     unknown,
     ThrowOnError,
     "data"
   >({
     responseStyle: "data",
-    security: [
-      {
-        scheme: "bearer",
-        type: "http",
-      },
-    ],
+    security: [{ scheme: "bearer", type: "http" }],
     url: "/login/passkeys/register/options",
     ...options,
   })
-}
 
 /**
  * Registration Verify
  */
 export const loginRegistrationVerify = <ThrowOnError extends boolean = true>(
   options: Options<LoginRegistrationVerifyData, ThrowOnError>,
-) => {
-  return (options.client ?? client).post<
+): RequestResult<
+  LoginRegistrationVerifyResponses,
+  LoginRegistrationVerifyErrors,
+  ThrowOnError,
+  "data"
+> =>
+  (options.client ?? client).post<
     LoginRegistrationVerifyResponses,
     LoginRegistrationVerifyErrors,
     ThrowOnError,
     "data"
   >({
     responseStyle: "data",
-    security: [
-      {
-        scheme: "bearer",
-        type: "http",
-      },
-    ],
+    security: [{ scheme: "bearer", type: "http" }],
     url: "/login/passkeys/register/verify",
     ...options,
     headers: {
@@ -437,51 +438,49 @@ export const loginRegistrationVerify = <ThrowOnError extends boolean = true>(
       ...options.headers,
     },
   })
-}
 
 /**
  * Delete Passkey
  */
 export const loginDeletePasskey = <ThrowOnError extends boolean = true>(
   options: Options<LoginDeletePasskeyData, ThrowOnError>,
-) => {
-  return (options.client ?? client).delete<
+): RequestResult<
+  LoginDeletePasskeyResponses,
+  LoginDeletePasskeyErrors,
+  ThrowOnError,
+  "data"
+> =>
+  (options.client ?? client).delete<
     LoginDeletePasskeyResponses,
     LoginDeletePasskeyErrors,
     ThrowOnError,
     "data"
   >({
     responseStyle: "data",
-    security: [
-      {
-        scheme: "bearer",
-        type: "http",
-      },
-    ],
+    security: [{ scheme: "bearer", type: "http" }],
     url: "/login/passkeys/{passkey_id}",
     ...options,
   })
-}
 
 /**
  * Rename Passkey
  */
 export const loginRenamePasskey = <ThrowOnError extends boolean = true>(
   options: Options<LoginRenamePasskeyData, ThrowOnError>,
-) => {
-  return (options.client ?? client).patch<
+): RequestResult<
+  LoginRenamePasskeyResponses,
+  LoginRenamePasskeyErrors,
+  ThrowOnError,
+  "data"
+> =>
+  (options.client ?? client).patch<
     LoginRenamePasskeyResponses,
     LoginRenamePasskeyErrors,
     ThrowOnError,
     "data"
   >({
     responseStyle: "data",
-    security: [
-      {
-        scheme: "bearer",
-        type: "http",
-      },
-    ],
+    security: [{ scheme: "bearer", type: "http" }],
     url: "/login/passkeys/{passkey_id}",
     ...options,
     headers: {
@@ -489,27 +488,26 @@ export const loginRenamePasskey = <ThrowOnError extends boolean = true>(
       ...options.headers,
     },
   })
-}
 
 /**
  * Reauthenticate
  */
 export const loginReauthenticate = <ThrowOnError extends boolean = true>(
   options: Options<LoginReauthenticateData, ThrowOnError>,
-) => {
-  return (options.client ?? client).post<
+): RequestResult<
+  LoginReauthenticateResponses,
+  LoginReauthenticateErrors,
+  ThrowOnError,
+  "data"
+> =>
+  (options.client ?? client).post<
     LoginReauthenticateResponses,
     LoginReauthenticateErrors,
     ThrowOnError,
     "data"
   >({
     responseStyle: "data",
-    security: [
-      {
-        scheme: "bearer",
-        type: "http",
-      },
-    ],
+    security: [{ scheme: "bearer", type: "http" }],
     url: "/login/reauth",
     ...options,
     headers: {
@@ -517,7 +515,6 @@ export const loginReauthenticate = <ThrowOnError extends boolean = true>(
       ...options.headers,
     },
   })
-}
 
 /**
  * Recover Password
@@ -527,8 +524,13 @@ export const loginReauthenticate = <ThrowOnError extends boolean = true>(
  */
 export const loginRecoverPassword = <ThrowOnError extends boolean = true>(
   options: Options<LoginRecoverPasswordData, ThrowOnError>,
-) => {
-  return (options.client ?? client).post<
+): RequestResult<
+  LoginRecoverPasswordResponses,
+  LoginRecoverPasswordErrors,
+  ThrowOnError,
+  "data"
+> =>
+  (options.client ?? client).post<
     LoginRecoverPasswordResponses,
     LoginRecoverPasswordErrors,
     ThrowOnError,
@@ -538,7 +540,6 @@ export const loginRecoverPassword = <ThrowOnError extends boolean = true>(
     url: "/login/recover/{email}",
     ...options,
   })
-}
 
 /**
  * Refresh Token
@@ -548,24 +549,18 @@ export const loginRecoverPassword = <ThrowOnError extends boolean = true>(
  */
 export const loginRefreshToken = <ThrowOnError extends boolean = true>(
   options?: Options<LoginRefreshTokenData, ThrowOnError>,
-) => {
-  return (options?.client ?? client).post<
+): RequestResult<LoginRefreshTokenResponses, unknown, ThrowOnError, "data"> =>
+  (options?.client ?? client).post<
     LoginRefreshTokenResponses,
     unknown,
     ThrowOnError,
     "data"
   >({
     responseStyle: "data",
-    security: [
-      {
-        scheme: "bearer",
-        type: "http",
-      },
-    ],
+    security: [{ scheme: "bearer", type: "http" }],
     url: "/login/refresh",
     ...options,
   })
-}
 
 /**
  * Reset Password
@@ -575,20 +570,20 @@ export const loginRefreshToken = <ThrowOnError extends boolean = true>(
  */
 export const loginResetPassword = <ThrowOnError extends boolean = true>(
   options: Options<LoginResetPasswordData, ThrowOnError>,
-) => {
-  return (options.client ?? client).post<
+): RequestResult<
+  LoginResetPasswordResponses,
+  LoginResetPasswordErrors,
+  ThrowOnError,
+  "data"
+> =>
+  (options.client ?? client).post<
     LoginResetPasswordResponses,
     LoginResetPasswordErrors,
     ThrowOnError,
     "data"
   >({
     responseStyle: "data",
-    security: [
-      {
-        scheme: "bearer",
-        type: "http",
-      },
-    ],
+    security: [{ scheme: "bearer", type: "http" }],
     url: "/login/reset",
     ...options,
     headers: {
@@ -596,7 +591,6 @@ export const loginResetPassword = <ThrowOnError extends boolean = true>(
       ...options.headers,
     },
   })
-}
 
 /**
  * Revoke Refresh Token
@@ -605,24 +599,23 @@ export const loginResetPassword = <ThrowOnError extends boolean = true>(
  */
 export const loginRevokeRefreshToken = <ThrowOnError extends boolean = true>(
   options?: Options<LoginRevokeRefreshTokenData, ThrowOnError>,
-) => {
-  return (options?.client ?? client).post<
+): RequestResult<
+  LoginRevokeRefreshTokenResponses,
+  unknown,
+  ThrowOnError,
+  "data"
+> =>
+  (options?.client ?? client).post<
     LoginRevokeRefreshTokenResponses,
     unknown,
     ThrowOnError,
     "data"
   >({
     responseStyle: "data",
-    security: [
-      {
-        scheme: "bearer",
-        type: "http",
-      },
-    ],
+    security: [{ scheme: "bearer", type: "http" }],
     url: "/login/revoke",
     ...options,
   })
-}
 
 /**
  * Create User Profile
@@ -631,8 +624,13 @@ export const loginRevokeRefreshToken = <ThrowOnError extends boolean = true>(
  */
 export const loginCreateUserProfile = <ThrowOnError extends boolean = true>(
   options: Options<LoginCreateUserProfileData, ThrowOnError>,
-) => {
-  return (options.client ?? client).post<
+): RequestResult<
+  LoginCreateUserProfileResponses,
+  LoginCreateUserProfileErrors,
+  ThrowOnError,
+  "data"
+> =>
+  (options.client ?? client).post<
     LoginCreateUserProfileResponses,
     LoginCreateUserProfileErrors,
     ThrowOnError,
@@ -646,31 +644,29 @@ export const loginCreateUserProfile = <ThrowOnError extends boolean = true>(
       ...options.headers,
     },
   })
-}
 
 /**
  * Unlink Social Account
  */
 export const loginUnlinkSocialAccount = <ThrowOnError extends boolean = true>(
   options: Options<LoginUnlinkSocialAccountData, ThrowOnError>,
-) => {
-  return (options.client ?? client).delete<
+): RequestResult<
+  LoginUnlinkSocialAccountResponses,
+  LoginUnlinkSocialAccountErrors,
+  ThrowOnError,
+  "data"
+> =>
+  (options.client ?? client).delete<
     LoginUnlinkSocialAccountResponses,
     LoginUnlinkSocialAccountErrors,
     ThrowOnError,
     "data"
   >({
     responseStyle: "data",
-    security: [
-      {
-        scheme: "bearer",
-        type: "http",
-      },
-    ],
+    security: [{ scheme: "bearer", type: "http" }],
     url: "/login/social/{provider}",
     ...options,
   })
-}
 
 /**
  * Fastapi Myauth Social Login
@@ -679,8 +675,13 @@ export const loginFastapiMyauthSocialLogin = <
   ThrowOnError extends boolean = true,
 >(
   options: Options<LoginFastapiMyauthSocialLoginData, ThrowOnError>,
-) => {
-  return (options.client ?? client).get<
+): RequestResult<
+  LoginFastapiMyauthSocialLoginResponses,
+  LoginFastapiMyauthSocialLoginErrors,
+  ThrowOnError,
+  "data"
+> =>
+  (options.client ?? client).get<
     LoginFastapiMyauthSocialLoginResponses,
     LoginFastapiMyauthSocialLoginErrors,
     ThrowOnError,
@@ -690,7 +691,6 @@ export const loginFastapiMyauthSocialLogin = <
     url: "/login/social/{provider}",
     ...options,
   })
-}
 
 /**
  * Fastapi Myauth Social Callback
@@ -699,8 +699,13 @@ export const loginFastapiMyauthSocialCallback = <
   ThrowOnError extends boolean = true,
 >(
   options: Options<LoginFastapiMyauthSocialCallbackData, ThrowOnError>,
-) => {
-  return (options.client ?? client).get<
+): RequestResult<
+  LoginFastapiMyauthSocialCallbackResponses,
+  LoginFastapiMyauthSocialCallbackErrors,
+  ThrowOnError,
+  "data"
+> =>
+  (options.client ?? client).get<
     LoginFastapiMyauthSocialCallbackResponses,
     LoginFastapiMyauthSocialCallbackErrors,
     ThrowOnError,
@@ -710,7 +715,6 @@ export const loginFastapiMyauthSocialCallback = <
     url: "/login/social/{provider}/callback",
     ...options,
   })
-}
 
 /**
  * Fastapi Myauth Social Link
@@ -719,24 +723,23 @@ export const loginFastapiMyauthSocialLink = <
   ThrowOnError extends boolean = true,
 >(
   options: Options<LoginFastapiMyauthSocialLinkData, ThrowOnError>,
-) => {
-  return (options.client ?? client).post<
+): RequestResult<
+  LoginFastapiMyauthSocialLinkResponses,
+  LoginFastapiMyauthSocialLinkErrors,
+  ThrowOnError,
+  "data"
+> =>
+  (options.client ?? client).post<
     LoginFastapiMyauthSocialLinkResponses,
     LoginFastapiMyauthSocialLinkErrors,
     ThrowOnError,
     "data"
   >({
     responseStyle: "data",
-    security: [
-      {
-        scheme: "bearer",
-        type: "http",
-      },
-    ],
+    security: [{ scheme: "bearer", type: "http" }],
     url: "/login/social/{provider}/link",
     ...options,
   })
-}
 
 /**
  * Disable Totp Authentication
@@ -747,20 +750,20 @@ export const loginDisableTotpAuthentication = <
   ThrowOnError extends boolean = true,
 >(
   options: Options<LoginDisableTotpAuthenticationData, ThrowOnError>,
-) => {
-  return (options.client ?? client).delete<
+): RequestResult<
+  LoginDisableTotpAuthenticationResponses,
+  LoginDisableTotpAuthenticationErrors,
+  ThrowOnError,
+  "data"
+> =>
+  (options.client ?? client).delete<
     LoginDisableTotpAuthenticationResponses,
     LoginDisableTotpAuthenticationErrors,
     ThrowOnError,
     "data"
   >({
     responseStyle: "data",
-    security: [
-      {
-        scheme: "bearer",
-        type: "http",
-      },
-    ],
+    security: [{ scheme: "bearer", type: "http" }],
     url: "/login/totp",
     ...options,
     headers: {
@@ -768,7 +771,6 @@ export const loginDisableTotpAuthentication = <
       ...options.headers,
     },
   })
-}
 
 /**
  * Login With Totp
@@ -778,20 +780,20 @@ export const loginDisableTotpAuthentication = <
  */
 export const loginLoginWithTotp = <ThrowOnError extends boolean = true>(
   options: Options<LoginLoginWithTotpData, ThrowOnError>,
-) => {
-  return (options.client ?? client).post<
+): RequestResult<
+  LoginLoginWithTotpResponses,
+  LoginLoginWithTotpErrors,
+  ThrowOnError,
+  "data"
+> =>
+  (options.client ?? client).post<
     LoginLoginWithTotpResponses,
     LoginLoginWithTotpErrors,
     ThrowOnError,
     "data"
   >({
     responseStyle: "data",
-    security: [
-      {
-        scheme: "bearer",
-        type: "http",
-      },
-    ],
+    security: [{ scheme: "bearer", type: "http" }],
     url: "/login/totp",
     ...options,
     headers: {
@@ -799,7 +801,6 @@ export const loginLoginWithTotp = <ThrowOnError extends boolean = true>(
       ...options.headers,
     },
   })
-}
 
 /**
  * Enable Totp Authentication
@@ -810,20 +811,20 @@ export const loginEnableTotpAuthentication = <
   ThrowOnError extends boolean = true,
 >(
   options: Options<LoginEnableTotpAuthenticationData, ThrowOnError>,
-) => {
-  return (options.client ?? client).put<
+): RequestResult<
+  LoginEnableTotpAuthenticationResponses,
+  LoginEnableTotpAuthenticationErrors,
+  ThrowOnError,
+  "data"
+> =>
+  (options.client ?? client).put<
     LoginEnableTotpAuthenticationResponses,
     LoginEnableTotpAuthenticationErrors,
     ThrowOnError,
     "data"
   >({
     responseStyle: "data",
-    security: [
-      {
-        scheme: "bearer",
-        type: "http",
-      },
-    ],
+    security: [{ scheme: "bearer", type: "http" }],
     url: "/login/totp",
     ...options,
     headers: {
@@ -831,27 +832,26 @@ export const loginEnableTotpAuthentication = <
       ...options.headers,
     },
   })
-}
 
 /**
  * Recover Totp
  */
 export const loginRecoverTotp = <ThrowOnError extends boolean = true>(
   options: Options<LoginRecoverTotpData, ThrowOnError>,
-) => {
-  return (options.client ?? client).post<
+): RequestResult<
+  LoginRecoverTotpResponses,
+  LoginRecoverTotpErrors,
+  ThrowOnError,
+  "data"
+> =>
+  (options.client ?? client).post<
     LoginRecoverTotpResponses,
     LoginRecoverTotpErrors,
     ThrowOnError,
     "data"
   >({
     responseStyle: "data",
-    security: [
-      {
-        scheme: "bearer",
-        type: "http",
-      },
-    ],
+    security: [{ scheme: "bearer", type: "http" }],
     url: "/login/totp/recover",
     ...options,
     headers: {
@@ -859,7 +859,6 @@ export const loginRecoverTotp = <ThrowOnError extends boolean = true>(
       ...options.headers,
     },
   })
-}
 
 /**
  * Regenerate Recovery Codes
@@ -868,24 +867,23 @@ export const loginRegenerateRecoveryCodes = <
   ThrowOnError extends boolean = true,
 >(
   options?: Options<LoginRegenerateRecoveryCodesData, ThrowOnError>,
-) => {
-  return (options?.client ?? client).post<
+): RequestResult<
+  LoginRegenerateRecoveryCodesResponses,
+  unknown,
+  ThrowOnError,
+  "data"
+> =>
+  (options?.client ?? client).post<
     LoginRegenerateRecoveryCodesResponses,
     unknown,
     ThrowOnError,
     "data"
   >({
     responseStyle: "data",
-    security: [
-      {
-        scheme: "bearer",
-        type: "http",
-      },
-    ],
+    security: [{ scheme: "bearer", type: "http" }],
     url: "/login/totp/recovery-codes",
     ...options,
   })
-}
 
 /**
  * Send Email
@@ -894,8 +892,13 @@ export const loginRegenerateRecoveryCodes = <
  */
 export const servicesSendEmail = <ThrowOnError extends boolean = true>(
   options: Options<ServicesSendEmailData, ThrowOnError>,
-) => {
-  return (options.client ?? client).post<
+): RequestResult<
+  ServicesSendEmailResponses,
+  ServicesSendEmailErrors,
+  ThrowOnError,
+  "data"
+> =>
+  (options.client ?? client).post<
     ServicesSendEmailResponses,
     ServicesSendEmailErrors,
     ThrowOnError,
@@ -909,7 +912,6 @@ export const servicesSendEmail = <ThrowOnError extends boolean = true>(
       ...options.headers,
     },
   })
-}
 
 /**
  * Read All Users
@@ -918,24 +920,23 @@ export const servicesSendEmail = <ThrowOnError extends boolean = true>(
  */
 export const usersReadAllUsers = <ThrowOnError extends boolean = true>(
   options?: Options<UsersReadAllUsersData, ThrowOnError>,
-) => {
-  return (options?.client ?? client).get<
+): RequestResult<
+  UsersReadAllUsersResponses,
+  UsersReadAllUsersErrors,
+  ThrowOnError,
+  "data"
+> =>
+  (options?.client ?? client).get<
     UsersReadAllUsersResponses,
     UsersReadAllUsersErrors,
     ThrowOnError,
     "data"
   >({
     responseStyle: "data",
-    security: [
-      {
-        scheme: "bearer",
-        type: "http",
-      },
-    ],
+    security: [{ scheme: "bearer", type: "http" }],
     url: "/users/",
     ...options,
   })
-}
 
 /**
  * Create User
@@ -944,20 +945,20 @@ export const usersReadAllUsers = <ThrowOnError extends boolean = true>(
  */
 export const usersCreateUser = <ThrowOnError extends boolean = true>(
   options: Options<UsersCreateUserData, ThrowOnError>,
-) => {
-  return (options.client ?? client).post<
+): RequestResult<
+  UsersCreateUserResponses,
+  UsersCreateUserErrors,
+  ThrowOnError,
+  "data"
+> =>
+  (options.client ?? client).post<
     UsersCreateUserResponses,
     UsersCreateUserErrors,
     ThrowOnError,
     "data"
   >({
     responseStyle: "data",
-    security: [
-      {
-        scheme: "bearer",
-        type: "http",
-      },
-    ],
+    security: [{ scheme: "bearer", type: "http" }],
     url: "/users/create",
     ...options,
     headers: {
@@ -965,7 +966,6 @@ export const usersCreateUser = <ThrowOnError extends boolean = true>(
       ...options.headers,
     },
   })
-}
 
 /**
  * Delete User Me
@@ -974,24 +974,18 @@ export const usersCreateUser = <ThrowOnError extends boolean = true>(
  */
 export const usersDeleteUserMe = <ThrowOnError extends boolean = true>(
   options?: Options<UsersDeleteUserMeData, ThrowOnError>,
-) => {
-  return (options?.client ?? client).delete<
+): RequestResult<UsersDeleteUserMeResponses, unknown, ThrowOnError, "data"> =>
+  (options?.client ?? client).delete<
     UsersDeleteUserMeResponses,
     unknown,
     ThrowOnError,
     "data"
   >({
     responseStyle: "data",
-    security: [
-      {
-        scheme: "bearer",
-        type: "http",
-      },
-    ],
+    security: [{ scheme: "bearer", type: "http" }],
     url: "/users/me",
     ...options,
   })
-}
 
 /**
  * Read User Me
@@ -1000,24 +994,18 @@ export const usersDeleteUserMe = <ThrowOnError extends boolean = true>(
  */
 export const usersReadUserMe = <ThrowOnError extends boolean = true>(
   options?: Options<UsersReadUserMeData, ThrowOnError>,
-) => {
-  return (options?.client ?? client).get<
+): RequestResult<UsersReadUserMeResponses, unknown, ThrowOnError, "data"> =>
+  (options?.client ?? client).get<
     UsersReadUserMeResponses,
     unknown,
     ThrowOnError,
     "data"
   >({
     responseStyle: "data",
-    security: [
-      {
-        scheme: "bearer",
-        type: "http",
-      },
-    ],
+    security: [{ scheme: "bearer", type: "http" }],
     url: "/users/me",
     ...options,
   })
-}
 
 /**
  * Update User Me
@@ -1026,20 +1014,20 @@ export const usersReadUserMe = <ThrowOnError extends boolean = true>(
  */
 export const usersUpdateUserMe = <ThrowOnError extends boolean = true>(
   options: Options<UsersUpdateUserMeData, ThrowOnError>,
-) => {
-  return (options.client ?? client).put<
+): RequestResult<
+  UsersUpdateUserMeResponses,
+  UsersUpdateUserMeErrors,
+  ThrowOnError,
+  "data"
+> =>
+  (options.client ?? client).put<
     UsersUpdateUserMeResponses,
     UsersUpdateUserMeErrors,
     ThrowOnError,
     "data"
   >({
     responseStyle: "data",
-    security: [
-      {
-        scheme: "bearer",
-        type: "http",
-      },
-    ],
+    security: [{ scheme: "bearer", type: "http" }],
     url: "/users/me",
     ...options,
     headers: {
@@ -1047,7 +1035,6 @@ export const usersUpdateUserMe = <ThrowOnError extends boolean = true>(
       ...options.headers,
     },
   })
-}
 
 /**
  * Send Validation Email
@@ -1056,24 +1043,23 @@ export const usersUpdateUserMe = <ThrowOnError extends boolean = true>(
  */
 export const usersSendValidationEmail = <ThrowOnError extends boolean = true>(
   options?: Options<UsersSendValidationEmailData, ThrowOnError>,
-) => {
-  return (options?.client ?? client).post<
+): RequestResult<
+  UsersSendValidationEmailResponses,
+  unknown,
+  ThrowOnError,
+  "data"
+> =>
+  (options?.client ?? client).post<
     UsersSendValidationEmailResponses,
     unknown,
     ThrowOnError,
     "data"
   >({
     responseStyle: "data",
-    security: [
-      {
-        scheme: "bearer",
-        type: "http",
-      },
-    ],
+    security: [{ scheme: "bearer", type: "http" }],
     url: "/users/send-validation-email",
     ...options,
   })
-}
 
 /**
  * Toggle State
@@ -1082,20 +1068,20 @@ export const usersSendValidationEmail = <ThrowOnError extends boolean = true>(
  */
 export const usersToggleState = <ThrowOnError extends boolean = true>(
   options: Options<UsersToggleStateData, ThrowOnError>,
-) => {
-  return (options.client ?? client).post<
+): RequestResult<
+  UsersToggleStateResponses,
+  UsersToggleStateErrors,
+  ThrowOnError,
+  "data"
+> =>
+  (options.client ?? client).post<
     UsersToggleStateResponses,
     UsersToggleStateErrors,
     ThrowOnError,
     "data"
   >({
     responseStyle: "data",
-    security: [
-      {
-        scheme: "bearer",
-        type: "http",
-      },
-    ],
+    security: [{ scheme: "bearer", type: "http" }],
     url: "/users/toggle-state",
     ...options,
     headers: {
@@ -1103,7 +1089,6 @@ export const usersToggleState = <ThrowOnError extends boolean = true>(
       ...options.headers,
     },
   })
-}
 
 /**
  * Delete User By Id
@@ -1112,24 +1097,23 @@ export const usersToggleState = <ThrowOnError extends boolean = true>(
  */
 export const usersDeleteUserById = <ThrowOnError extends boolean = true>(
   options: Options<UsersDeleteUserByIdData, ThrowOnError>,
-) => {
-  return (options.client ?? client).delete<
+): RequestResult<
+  UsersDeleteUserByIdResponses,
+  UsersDeleteUserByIdErrors,
+  ThrowOnError,
+  "data"
+> =>
+  (options.client ?? client).delete<
     UsersDeleteUserByIdResponses,
     UsersDeleteUserByIdErrors,
     ThrowOnError,
     "data"
   >({
     responseStyle: "data",
-    security: [
-      {
-        scheme: "bearer",
-        type: "http",
-      },
-    ],
+    security: [{ scheme: "bearer", type: "http" }],
     url: "/users/{user_id}",
     ...options,
   })
-}
 
 /**
  * Read User By Id
@@ -1138,24 +1122,23 @@ export const usersDeleteUserById = <ThrowOnError extends boolean = true>(
  */
 export const usersReadUserById = <ThrowOnError extends boolean = true>(
   options: Options<UsersReadUserByIdData, ThrowOnError>,
-) => {
-  return (options.client ?? client).get<
+): RequestResult<
+  UsersReadUserByIdResponses,
+  UsersReadUserByIdErrors,
+  ThrowOnError,
+  "data"
+> =>
+  (options.client ?? client).get<
     UsersReadUserByIdResponses,
     UsersReadUserByIdErrors,
     ThrowOnError,
     "data"
   >({
     responseStyle: "data",
-    security: [
-      {
-        scheme: "bearer",
-        type: "http",
-      },
-    ],
+    security: [{ scheme: "bearer", type: "http" }],
     url: "/users/{user_id}",
     ...options,
   })
-}
 
 /**
  * Update User By Id
@@ -1164,20 +1147,20 @@ export const usersReadUserById = <ThrowOnError extends boolean = true>(
  */
 export const usersUpdateUserById = <ThrowOnError extends boolean = true>(
   options: Options<UsersUpdateUserByIdData, ThrowOnError>,
-) => {
-  return (options.client ?? client).post<
+): RequestResult<
+  UsersUpdateUserByIdResponses,
+  UsersUpdateUserByIdErrors,
+  ThrowOnError,
+  "data"
+> =>
+  (options.client ?? client).post<
     UsersUpdateUserByIdResponses,
     UsersUpdateUserByIdErrors,
     ThrowOnError,
     "data"
   >({
     responseStyle: "data",
-    security: [
-      {
-        scheme: "bearer",
-        type: "http",
-      },
-    ],
+    security: [{ scheme: "bearer", type: "http" }],
     url: "/users/{user_id}",
     ...options,
     headers: {
@@ -1185,4 +1168,3 @@ export const usersUpdateUserById = <ThrowOnError extends boolean = true>(
       ...options.headers,
     },
   })
-}
