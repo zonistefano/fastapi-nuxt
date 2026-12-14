@@ -91,7 +91,11 @@ Non servono segreti, account di deployment o servizi di coverage esterni.
 
 Altri workflow:
 
-- `labeler.yml` — etichetta le PR secondo `.github/labeler.yml`;
+- `labeler.yml` — dopo il completamento della CI etichetta la PR associata
+  secondo `.github/labeler.yml`, usando `workflow_run`. Non scarica né esegue
+  codice della PR e non usa `pull_request_target`, bloccato dalla policy
+  predefinita di GitHub sui repository pubblici. Se l'evento non contiene una
+  PR associata, il job viene saltato;
 - `cd.yml` — pubblicazione manuale delle immagini (vedi [Deployment](deployment.md)).
 
 ## Gestione delle dipendenze
