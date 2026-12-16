@@ -27,7 +27,7 @@
     "eslint": "10.16.0",
     "jsdom": "29.1.1",
     "nuxt-og-image": "^6.9.1",
-    "nuxtseo-layer-devtools": "^5.3.0",
+    "nuxtseo-layer-devtools": "^6.0.3",
     "pinia": "3.0.4",
     "prettier": "3.10.2",
     "prettier-plugin-tailwindcss": "^0.8.1",
