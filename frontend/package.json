@@ -24,7 +24,7 @@
     "@nuxt/test-utils": "4.5.0",
     "@vitest/coverage-v8": "5.1.2",
     "@vue/test-utils": "2.6.0",
-    "eslint": "10.16.0",
+    "eslint": "10.17.0",
     "jsdom": "29.1.1",
     "nuxt-og-image": "^6.9.1",
     "nuxtseo-layer-devtools": "^5.3.0",
